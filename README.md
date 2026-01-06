@@ -1,59 +1,376 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CRM Application
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A modern web application built with Laravel 12, React 19, and Vite. This project uses a modular architecture with Inertia.js for seamless server-side and client-side integration.
 
-## About Laravel
+## Tech Stack
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Backend**: Laravel 12 (PHP 8.2+)
+- **Frontend**: React 19 + Inertia.js + Tailwind CSS
+- **Build Tool**: Vite 7
+- **Database**: Laravel with migrations
+- **Authentication**: Laravel Sanctum
+- **Authorization**: Spatie Laravel Permission
+- **Package Management**: Composer (PHP) + npm (Node.js)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Prerequisites
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Before you begin, ensure you have the following installed:
 
-## Learning Laravel
+- **PHP** 8.2 or higher
+- **Node.js** 18 or higher (with npm)
+- **Composer** (latest version)
+- **Git**
+- A database server (MySQL, PostgreSQL, SQLite, etc.)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Quick Setup
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 1. Clone the Repository
 
-## Laravel Sponsors
+```bash
+git clone <repository-url>
+cd crm
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 2. Automatic Setup (Recommended)
 
-### Premium Partners
+Run the setup command to install all dependencies and configure the application:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```bash
+composer run setup
+```
+
+This command will:
+- Install PHP dependencies via Composer
+- Create `.env` file from `.env.example`
+- Generate application key
+- Run database migrations
+- Install Node.js dependencies
+- Build frontend assets
+
+### 3. Manual Setup (Alternative)
+
+If you prefer to set up manually:
+
+```bash
+# Install PHP dependencies
+composer install
+
+# Copy environment file
+cp .env.example .env
+
+# Generate application key
+php artisan key:generate
+
+# Install Node.js dependencies
+npm install
+
+# Run database migrations
+php artisan migrate
+
+# Build frontend assets
+npm run build
+```
+
+## Docker Setup (Alternative)
+
+### Prerequisites
+
+- **Docker** (latest version)
+- **Docker Compose** (v2.0+)
+
+### Build with Docker Compose
+
+A shell script is provided to automate the Docker build process:
+
+```bash
+# Make the script executable
+chmod +x build.sh
+
+# Run the build script
+./build.sh
+```
+
+The `build.sh` script will:
+1. Build Docker images defined in `docker-compose.yml`
+2. Start all containers (web, database, cache, etc.)
+3. Install PHP dependencies (Composer)
+4. Create `.env` file from `.env.example`
+5. Generate application key
+6. Run database migrations
+7. Install Node.js dependencies
+8. Build frontend assets
+
+### Running Services with Docker Compose
+
+```bash
+# Start all services
+docker compose up -d
+
+# Stop all services
+docker compose down
+
+# View logs
+docker compose logs -f
+
+# Run artisan commands inside the container
+docker compose exec app php artisan migrate
+
+# Access the application shell
+docker compose exec app sh
+```
+
+### Docker Development Environment
+
+Once running:
+- **Web Application**: http://localhost:8000
+- **Database**: localhost:3306 (configured in `.env`)
+- **Cache/Redis**: localhost:6379 (if configured)
+
+To rebuild after changes:
+```bash
+docker compose up -d --build
+```
+
+## Development
+
+### Start Development Servers (Local)
+
+For local development without Docker, open two terminal windows:
+
+**Terminal 1 - Frontend Assets (Vite)**
+```bash
+npm run dev
+```
+This watches for changes in JavaScript, CSS, and React components.
+
+**Terminal 2 - Laravel Development Server**
+```bash
+php artisan serve
+```
+The application will be available at `http://localhost:8000`
+
+### Building for Production
+
+```bash
+# Build optimized frontend assets
+npm run build
+
+# Run any pending migrations (if needed)
+php artisan migrate
+```
+
+## Available Commands
+
+### Composer Scripts
+
+```bash
+composer setup      # Complete setup (install, migrate, build)
+composer dev        # Run development servers (both Laravel and Vite)
+```
+
+### npm Scripts
+
+```bash
+npm run dev         # Start Vite development server
+npm run build       # Build assets for production
+```
+
+### Artisan Commands (Common)
+
+```bash
+php artisan serve               # Start development server (port 8000)
+php artisan migrate             # Run database migrations
+php artisan tinker              # Interactive shell
+php artisan make:migration      # Create a new migration
+php artisan make:model          # Create a new model
+php artisan make:controller     # Create a new controller
+php artisan test                # Run tests
+```
+
+## Project Structure
+
+```
+crm/
+├── app/                    # Laravel application code
+│   ├── Http/              # Controllers, Middleware, Requests
+│   ├── Models/            # Eloquent models
+│   └── Providers/         # Service providers
+├── Modules/               # Modular features
+│   ├── Administration/    # Admin module
+│   ├── Crm/              # CRM module
+│   └── Landing/          # Landing page module
+├── resources/
+│   ├── js/               # React components
+│   │   ├── Components/   # Reusable React components
+│   │   ├── Pages/        # Page components
+│   │   ├── Layouts/      # Layout components
+│   │   └── app.jsx       # Main app entry point
+│   ├── css/              # Stylesheets
+│   └── views/            # Blade templates
+├── routes/                # API and web routes
+├── database/
+│   ├── migrations/        # Database migrations
+│   ├── seeders/          # Database seeders
+│   └── factories/        # Model factories
+├── public/                # Public assets
+├── storage/               # Logs, cache, sessions
+├── tests/                 # PHPUnit tests
+├── config/                # Configuration files
+├── bootstrap/             # Framework bootstrap files
+└── vite.config.js        # Vite configuration
+```
+
+## Database Configuration
+
+1. Create a database for the application
+2. Update `.env` file with database credentials:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=crm
+DB_USERNAME=root
+DB_PASSWORD=password
+```
+
+3. Run migrations:
+
+```bash
+php artisan migrate
+```
+
+## Environment Variables
+
+Key environment variables in `.env`:
+
+```env
+APP_NAME="CRM"
+APP_ENV=local
+APP_KEY=base64:...
+APP_DEBUG=true
+APP_URL=http://localhost:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=crm
+DB_USERNAME=root
+DB_PASSWORD=password
+
+MAIL_DRIVER=log
+```
+
+## Module Architecture
+
+This application uses [Laravel Modules](https://nwidart.com/laravel-modules/v12) for organizing features into separate modules:
+
+- **Administration**: Admin panel and configuration
+- **Crm**: Core CRM functionality
+- **Landing**: Public landing page
+
+Each module has its own:
+- Routes
+- Controllers
+- Models/Migrations
+- Views/Components
+- Tests
+
+## Authentication & Authorization
+
+- User authentication via Laravel Sanctum
+- Role-based access control via Spatie Laravel Permission
+- User model in `app/Models/User.php`
+
+## Testing
+
+```bash
+# Run all tests
+php artisan test
+
+# Run tests with coverage
+php artisan test --coverage
+
+# Run specific test file
+php artisan test tests/Feature/ExampleTest.php
+```
+
+## Code Quality
+
+```bash
+# Format code with Laravel Pint
+./vendor/bin/pint
+
+# Run linter
+./vendor/bin/pint --test
+```
+
+## Troubleshooting
+
+### Docker Issues
+
+#### Docker daemon not running
+If you see: `Cannot connect to the Docker daemon at unix:///var/run/docker.sock`
+
+**macOS:**
+```bash
+# Start Docker Desktop
+open -a Docker
+
+# Or if using Colima as the Docker backend
+colima start
+```
+
+**Linux:**
+```bash
+sudo systemctl start docker
+sudo systemctl status docker
+```
+
+#### Permission denied errors with Docker
+```bash
+# Add your user to the docker group (Linux)
+sudo usermod -aG docker $USER
+newgrp docker
+```
+
+#### Rebuild Docker containers
+```bash
+docker compose down
+docker compose up -d --build
+```
+
+### Application Issues
+
+### Issue: "No application key has been generated"
+```bash
+php artisan key:generate
+```
+
+### Issue: Migrations fail
+Ensure your database is running and `.env` has correct credentials:
+```bash
+php artisan migrate:refresh  # Reset and re-run migrations (use with caution)
+```
+
+### Issue: npm packages not found
+```bash
+npm install
+npm run build
+```
+
+### Issue: Permission denied errors
+```bash
+chmod -R 775 storage bootstrap/cache
+```
 
 ## Contributing
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+1. Create a feature branch (`git checkout -b feature/amazing-feature`)
+2. Commit your changes (`git commit -m 'Add amazing feature'`)
+3. Push to the branch (`git push origin feature/amazing-feature`)
+4. Open a Pull Request
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is licensed under the MIT License - see the LICENSE file for details.

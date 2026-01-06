@@ -1,0 +1,11 @@
+node_modules
+vendor
+.env
+.env.*.local
+.env.*.php
+storage
+.idea
+.vscode
+.git
+.gitignore
+.DS_Store
