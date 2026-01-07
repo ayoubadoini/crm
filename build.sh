@@ -1,8 +1,7 @@
 #!/bin/bash
 
 # CRM Application Docker Build Script
-# This script automates the Docker build and deployment process
-
+# This script automates the Docker build and deployment process for a CRM application using Docker Compose.
 set -e
 
 # Color codes for output
